@@ -7,7 +7,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -31,28 +33,41 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             M2t2Theme {
-                CircleInBox()
+                ContactColumnPreview()
             }
         }
     }
 }
 
-@Preview
 @Composable
-fun CircleInBox(){
-    Box(
+fun ContactColumn(
+    name: String,
+    patronymic: String,
+    surname: String,
+    phone: String,
+    address: String
+) {
+    Column(
         modifier = Modifier
-            .width(240.dp)
-            .height(120.dp)
-            .background(color = Color.Blue),
-        contentAlignment = Alignment.Center
-    ){
-        Image(
-            painter = painterResource(R.drawable.circle),
-            contentDescription = "Оранжевый круг",
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.FillBounds,
-            colorFilter = ColorFilter.tint(Color(0xFF7E2B85))
-        )
+            .fillMaxWidth()
+            .padding(4.dp)
+    ) {
+        Text(text = "Имя: $name")
+        Text(text = "Отчество: $patronymic")
+        Text(text = "Фамилия: $surname")
+        Text(text = "Мобильный телефон: $phone")
+        Text(text = "Адрес: $address")
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ContactColumnPreview() {
+    ContactColumn(
+        name = "Евгений",
+        patronymic = "Андреевич",
+        surname = "Лукашин",
+        phone = "+7 495 495 95 95",
+        address = "г. Москва, 3-я улица Строителей, д. 25, кв. 12"
+    )
 }
