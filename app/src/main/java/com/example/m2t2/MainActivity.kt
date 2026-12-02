@@ -9,10 +9,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -81,18 +83,31 @@ fun ContactCard(
     phone: String,
     address: String
 ) {
-    Column(
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color.LightGray) // Серый фон карточки
-            .padding(vertical = 8.dp, horizontal = 12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally // Выравнивание строк по центру
+            .background(Color.LightGray)
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically // Выравнивание текста и картинки по вертикальному центру
     ) {
-        Text(text = "Имя: $name")
-        Text(text = "Отчество: $patronymic")
-        Text(text = "Фамилия: $surname")
-        Text(text = "Мобильный телефон: $phone")
-        Text(text = "Адрес: $address")
+        Column(
+            modifier = Modifier.weight(1F)
+                .fillMaxWidth()
+                .background(Color.LightGray) // Серый фон карточки
+                .padding(vertical = 8.dp, horizontal = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally // Выравнивание строк по центру
+        ) {
+            Text(text = "Имя: $name")
+            Text(text = "Отчество: $patronymic")
+            Text(text = "Фамилия: $surname")
+            Text(text = "Мобильный телефон: $phone")
+            Text(text = "Адрес: $address")
+        }
+        Image(
+            painter = painterResource(id = R.drawable.circle),
+            contentDescription = "Изображение контакта",
+            modifier = Modifier.size(64.dp)
+        )
     }
 }
 
