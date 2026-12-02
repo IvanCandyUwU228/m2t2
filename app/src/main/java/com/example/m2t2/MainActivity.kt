@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -70,4 +71,60 @@ fun ContactColumnPreview() {
         phone = "+7 495 495 95 95",
         address = "г. Москва, 3-я улица Строителей, д. 25, кв. 12"
     )
+}
+
+@Composable
+fun ContactCard(
+    name: String,
+    patronymic: String,
+    surname: String,
+    phone: String,
+    address: String
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color.LightGray) // Серый фон карточки
+            .padding(vertical = 8.dp, horizontal = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally // Выравнивание строк по центру
+    ) {
+        Text(text = "Имя: $name")
+        Text(text = "Отчество: $patronymic")
+        Text(text = "Фамилия: $surname")
+        Text(text = "Мобильный телефон: $phone")
+        Text(text = "Адрес: $address")
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ListPreview() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp) // Расстояние между карточками
+    ) {
+        ContactCard(
+            name = "Евгений",
+            patronymic = "Андреевич",
+            surname = "Лукашин",
+            phone = "+7 495 495 95 95",
+            address = "г. Москва, 3-я улица Строителей, д. 25, кв. 12"
+        )
+        ContactCard(
+            name = "Василий",
+            patronymic = "Егорович",
+            surname = "Кузякин",
+            phone = "—",
+            address = "Ивановская область, дер. Крутово, д. 4"
+        )
+        ContactCard(
+            name = "Людмила",
+            patronymic = "Прокофьевна",
+            surname = "Калугина",
+            phone = "+7 495 788 78 78",
+            address = "Москва, Большая Никитская, д. 43, кв. 290"
+        )
+    }
 }
